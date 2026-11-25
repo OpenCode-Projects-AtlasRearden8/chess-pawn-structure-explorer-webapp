@@ -1,13 +1,18 @@
-node_modules/
-dist/
-coverage/
-.vite/
 
-.chrome-profile*/
-.chrome-*.log
-.dom-check.html
-.screenshot*.png
 *.log
-
+*.pyc
 .DS_Store
+.chrome-*.log
+.chrome-profile*/
+.dom-check.html
+.env
+.env.*
+.screenshot*.png
+.venv/
+.vite/
 Thumbs.db
+__pycache__/
+coverage/
+dist/
+dist/*.tmp
+node_modules/
