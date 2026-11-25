@@ -1,0 +1,288 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta
+      name="description"
+      content="A beginner-friendly, local-first chess pawn structure explorer with an interactive SVG board, example plans, and mini-quizzes."
+    />
+    <meta name="theme-color" content="#fbf7ee" />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <title>Pawn Structure Explorer | Asdale Dynamics, LLC</title>
+  </head>
+  <body>
+    <a class="skip-link" href="#lesson-panel">Skip to lesson</a>
+
+    <header class="site-header">
+      <div class="wrap header-inner">
+        <a class="brand" href="#top" aria-label="Pawn Structure Explorer home">
+          <span class="brand-mark" aria-hidden="true">&#9823;</span>
+          <span class="brand-text">Pawn Structure Explorer</span>
+        </a>
+        <nav class="main-nav" aria-label="Main">
+          <a href="#learn">Lessons</a>
+          <a href="#lab">Pawn lab</a>
+          <a href="#about">About</a>
+        </nav>
+      </div>
+    </header>
+
+    <main id="top">
+      <section class="hero">
+        <div class="wrap hero-inner">
+          <div class="hero-copy">
+            <p class="eyebrow">Beginner chess &middot; local-first</p>
+            <h1>Pawns tell the story.</h1>
+            <p class="lede">
+              Learn to spot isolated, doubled, passed pawns and pawn chains.
+              See the plan each structure suggests, try the interactive board,
+              and check your understanding with short quizzes.
+            </p>
+            <div class="hero-actions">
+              <a class="btn btn-primary" href="#learn">Start the tour</a>
+              <a class="btn btn-quiet" href="#lab">Open the pawn lab</a>
+            </div>
+            <p class="hint">
+              Progress saves in your browser. No account, no tracking, no
+              personal data.
+            </p>
+          </div>
+
+          <aside class="hero-card" aria-label="Your progress">
+            <div class="hero-card-top">
+              <span class="card-label">Your progress</span>
+              <span class="card-badge">local only</span>
+            </div>
+            <p class="hero-score" id="hero-score">0 / 6</p>
+            <p class="hero-score-label">lessons complete</p>
+            <div
+              class="progress-track"
+              role="progressbar"
+              aria-label="Lessons complete"
+              aria-valuemin="0"
+              aria-valuemax="6"
+              aria-valuenow="0"
+              id="hero-progress-track"
+            >
+              <div class="progress-bar" id="hero-progress-bar"></div>
+            </div>
+            <p class="hero-progress-copy" id="hero-progress-copy">
+              0 of 6 lessons complete &middot; 0 / 12 quiz answers correct
+            </p>
+          </aside>
+        </div>
+      </section>
+
+      <section class="section" id="learn">
+        <div class="wrap">
+          <div class="section-heading">
+            <p class="eyebrow">The guided tour</p>
+            <h2>Explore the four structures</h2>
+            <p>
+              Each lesson pairs a clear idea with a real board position. The
+              amber squares show the structure; the green arrows show a sample
+              plan.
+            </p>
+          </div>
+
+          <div class="explorer-grid">
+            <aside class="lesson-sidebar" aria-label="Lesson list">
+              <div class="sidebar-progress">
+                <div class="sidebar-progress-top">
+                  <span>Tour progress</span>
+                  <strong id="sidebar-progress-label">0 / 6</strong>
+                </div>
+                <div class="progress-track" id="sidebar-progress-track">
+                  <div class="progress-bar" id="sidebar-progress-bar"></div>
+                </div>
+                <p id="sidebar-progress-copy">0 of 6 lessons complete</p>
+              </div>
+              <ol class="lesson-nav" id="lesson-nav"></ol>
+              <button class="reset-button" id="reset-progress" type="button">
+                Reset progress
+              </button>
+            </aside>
+
+            <article class="lesson-panel" id="lesson-panel" tabindex="-1">
+              <div class="lesson-topline">
+                <span class="lesson-kicker" id="lesson-kicker"></span>
+                <span class="lesson-score" id="lesson-score"></span>
+              </div>
+              <h3 class="lesson-title" id="lesson-title"></h3>
+              <p class="lesson-summary" id="lesson-summary"></p>
+
+              <div class="lesson-layout">
+                <div class="board-column">
+                  <div class="board-toolbar" aria-label="Board display options">
+                    <button
+                      class="toggle-button"
+                      id="toggle-highlight"
+                      type="button"
+                      aria-pressed="true"
+                    >
+                      Structure highlight
+                    </button>
+                    <button
+                      class="toggle-button"
+                      id="toggle-arrows"
+                      type="button"
+                      aria-pressed="true"
+                    >
+                      Plan arrows
+                    </button>
+                  </div>
+                  <div id="lesson-board-host"></div>
+                  <div class="board-legend" aria-hidden="true">
+                    <span><i class="legend-swatch is-structure"></i>Structure</span>
+                    <span><i class="legend-swatch is-plan"></i>Example plan</span>
+                  </div>
+                  <p class="board-caption" id="lesson-caption"></p>
+                </div>
+
+                <div class="lesson-copy">
+                  <h4>What to notice</h4>
+                  <ul class="lesson-points" id="lesson-points"></ul>
+                  <div class="plan-box">
+                    <h4>Example plan</h4>
+                    <p id="lesson-plan"></p>
+                  </div>
+                </div>
+              </div>
+
+              <div class="quiz-section">
+                <div class="quiz-heading">
+                  <h3>Mini-quiz</h3>
+                  <span id="quiz-progress" class="quiz-progress"></span>
+                </div>
+                <div id="quiz-host" class="quiz-host"></div>
+              </div>
+
+              <div class="lesson-footer">
+                <button class="btn btn-quiet" id="prev-lesson" type="button">
+                  Previous
+                </button>
+                <button class="btn btn-primary" id="next-lesson" type="button">
+                  Next lesson
+                </button>
+              </div>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <section class="section lab-section" id="lab">
+        <div class="wrap">
+          <div class="section-heading">
+            <p class="eyebrow">Hands-on</p>
+            <h2>The pawn lab</h2>
+            <p>
+              Move pawns around and watch the structure counts change. Legal
+              pawn moves are highlighted. This is a teaching board, so only
+              pawns move and kings are spectators.
+            </p>
+          </div>
+
+          <div class="lab-grid">
+            <div class="lab-board-wrap">
+              <div id="lab-board-host"></div>
+              <p class="board-caption">
+                Click a pawn, then click a green dot to move. Captures use a
+                green ring. Turn alternates after every move.
+              </p>
+            </div>
+
+            <div class="lab-panel">
+              <div class="lab-status" aria-live="polite">
+                <span class="lab-turn" id="lab-turn">White to move</span>
+                <span class="lab-move-count" id="lab-move-count"
+                  >0 lab moves</span
+                >
+              </div>
+
+              <div class="lab-actions">
+                <button class="btn btn-quiet" id="lab-undo" type="button">
+                  Undo
+                </button>
+                <button class="btn btn-quiet" id="lab-reset" type="button">
+                  Reset board
+                </button>
+                <button
+                  class="toggle-button"
+                  id="lab-hints"
+                  type="button"
+                  aria-pressed="false"
+                >
+                  Structure hints
+                </button>
+              </div>
+
+              <div class="lab-promotion" id="lab-promotion" hidden>
+                <p>Promote the pawn to:</p>
+                <div class="promo-options">
+                  <button type="button" data-promo="q">Queen</button>
+                  <button type="button" data-promo="r">Rook</button>
+                  <button type="button" data-promo="b">Bishop</button>
+                  <button type="button" data-promo="n">Knight</button>
+                </div>
+                <button class="link-button" id="lab-promo-cancel" type="button">
+                  Cancel
+                </button>
+              </div>
+
+              <div class="lab-summary">
+                <h3>Current structure</h3>
+                <dl id="lab-summary-list"></dl>
+              </div>
+
+              <p class="note">
+                The lab uses the same board and move validation as the lessons.
+                En passant and promotion are supported; check and castling are
+                intentionally left out.
+              </p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="section about" id="about">
+        <div class="wrap about-inner">
+          <div>
+            <p class="eyebrow">About this project</p>
+            <h2>Clear, patient, and free to explore</h2>
+            <p>
+              This is a static, local-first learning app. It runs entirely in
+              your browser, stores progress in localStorage, and makes no
+              network requests. The board, pawn-move validation, and structure
+              detection are covered by automated tests.
+            </p>
+            <p>
+              It is part of a growing collection of beginner-friendly tools for
+              practical AI, publishing, and everyday life.
+            </p>
+          </div>
+          <div class="about-card">
+            <h3>Asdale Dynamics, LLC</h3>
+            <p>
+              Beginner-friendly AI education, books, guides, and practical
+              tools&mdash;explained like a friend would, step by step.
+            </p>
+            <p class="about-meta">Indiana &middot; Open-source under the MIT License</p>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <footer class="site-footer">
+      <div class="wrap footer-inner">
+        <p>&copy; 2026 Asdale Dynamics, LLC. All rights reserved.</p>
+        <p>
+          Built with care by Asdale Dynamics, LLC &middot; MIT License &middot;
+          Local-first, no tracking
+        </p>
+      </div>
+    </footer>
+
+    <script type="module" src="/src/main.ts"></script>
+  </body>
+</html>
